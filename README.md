@@ -26,7 +26,7 @@ Counting "has a capital, has a digit" says little. `strength.js` tries to find t
 3. Everything that is not a pattern counts as random characters.
 4. Find the combination with the fewest guesses (dynamic programming).
 
-The idea comes from Dropbox's [zxcvbn](https://github.com/dropbox/zxcvbn). This is my own smaller version, written to understand it.
+The idea comes from Dropbox's [zxcvbn](https://github.com/dropbox/zxcvbn). This is a smaller version of it, written from scratch.
 
 | Situation | Guesses per second |
 |---|---:|
