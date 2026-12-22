@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.pwnedpasswords.com; img-src 'self' data:; style-src 'self'">
+<title>Password Check</title>
+<meta name="description" content="How strong is a password, and was it part of a known leak? Runs in your browser.">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Password Check</h1>
+  <p>How long would it take to guess it, and is it already in a leak?</p>
+</header>
+<main>
+  <section class="panel">
+    <label for="pw"><strong>Password to check</strong></label>
+    <div class="row field">
+      <input id="pw" type="password" class="grow mono" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="show" aria-pressed="false">Show</button>
+    </div>
+    <p class="muted">It stays on this page. Nothing is stored.</p>
+
+    <div id="result" hidden>
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p id="label" role="status"></p>
+      <div id="parts" aria-label="How the password is built"></div>
+      <ul id="tips"></ul>
+      <table>
+        <caption>Time to guess it</caption>
+        <tbody id="times"></tbody>
+      </table>
+      <div class="row leak">
+        <button id="leak" class="primary">Was it leaked?</button>
+        <span id="leakResult" role="status"></span>
+      </div>
+      <details>
+        <summary>What is sent for the leak check?</summary>
+        <p>Your browser makes a SHA-1 hash of the password, 40 characters long, and sends only the first 5 to <a href="https://haveibeenpwned.com/Passwords">Have I Been Pwned</a>. The server returns all leaked hashes that begin with the same 5 characters, usually around a thousand. The comparison is done on this page, so the server never learns which one you looked for.</p>
+        <p>For this password: <code id="hash">press the button first</code></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Make a new one</h2>
+    <div class="row">
+      <label><input type="radio" name="mode" value="words" checked> Words</label>
+      <label><input type="radio" name="mode" value="chars"> Characters</label>
+      <label class="row">Length <input type="range" id="len" min="3" max="10" value="5"> <output id="lenOut">5</output></label>
+    </div>
+    <div class="row opts">
+      <span data-for="words" class="row"><label>between words <select id="sep"><option value="-">-</option><option value=" ">space</option><option value=".">.</option><option value="_">_</option></select></label>
+      <label><input type="checkbox" id="caps"> Capitals</label>
+      <label><input type="checkbox" id="num"> Digit</label></span>
+      <span data-for="chars" hidden><label><input type="checkbox" id="sym" checked> Symbols</label></span>
+    </div>
+    <p id="made" class="mono"></p>
+    <div class="row"><button id="again">Another one</button><button id="copy">Copy</button><span id="bits" class="muted"></span></div>
+  </section>
+</main>
+<footer>
+  Word list by the <a href="https://www.eff.org/dice">EFF</a> (CC BY 3.0). Leak data by Have I Been Pwned. <a href="https://github.com/mirmueezakhtar/password-breach-checker">Source code</a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
